@@ -39,26 +39,29 @@ class TestReportGenerator(unittest.TestCase):
 
     # Try it yourself
 
-    # def test_stub_one_salerecord(self):
-    # repo_stub = MagicMock()
-    #  repo_stub.get_sales.return_value = [
-    #     SaleRecord("SKU-D", 67, 2000.00),
-    #  ]
+    def test_stub_one_salerecord(self):
+        repo_stub = MagicMock()
+        repo_stub.get_sales.return_value = [
+             SaleRecord("SKU-D", 67, 2000.00),
+        ]
 
-    #  gen = ReportGenerator(repo_stub)
-    #  result = gen.monthly_summary(9, 2024)
+        gen = ReportGenerator(repo_stub)
+        result = gen.monthly_summary(9, 2024)
 
-    #  self.assertEqual("total_revenue", "revenue")
-    #  self.assertEqual("top_product", result["product_id"])
+        self.assertEqual(result["total_revenue"], 2000.00)
+        self.assertEqual(result["top_product"], "SKU-D")
 
-    # def test_equal_revenue(self):
-    #    repo_stub = MagicMock()
-    #    container = repo_stub.get_sales.return_value = [
-    #        SaleRecord("SKU-D", 67, 2000.00),
-    #        SaleRecord("SKU-D", 67, 2000.00),
-    #    ]
+    def test_tied_revenue(self):
+        repo_stub = MagicMock()
+        repo_stub.get_sales.return_value = [
+            SaleRecord("SKU-E", 68, 2000.00),
+            SaleRecord("SKU-F", 69, 2000.00),
+        ]
 
-    #    self.assertIn("top_product", container)
+        gen = ReportGenerator(repo_stub)
+        result = gen.monthly_summary(10, 2024)
+
+        self.assertIn(result["top_product"], ["SKU-E","SKU-F"])
 
     def test_wrong_argument(self):
         repo_stub = MagicMock()
